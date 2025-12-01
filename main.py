@@ -125,8 +125,11 @@ def mostrar_correlacio(df):
 
 # Eliminar outliers
 for col in df.columns.tolist():
-    val = df[col].mean() + 3 * df[col].std()
-    df.loc[df[col] > val, col] = int(round(val))  # DONA WARNING SI NO ES FA INT()
+    val_max = df[col].mean() + 3 * df[col].std()
+    val_min = df[col].mean() - 3 * df[col].std()
+    df.loc[df[col] > val_max, col] = int(round(val_max))  # DONA WARNING SI NO ES FA INT()
+    df.loc[df[col] < val_min, col] = int(round(val_min))  # DONA WARNING SI NO ES FA INT
+
 
 
 # Normalitzar
