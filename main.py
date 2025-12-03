@@ -59,69 +59,179 @@ def get_game_duration(game_id: str) -> int:
         raise Exception(f"Error fetching data for game ID {game_id}: {response.status_code}")
 
 
+df = df[[
+    # 'gameId',
+    'blueWins',
+
+    'blueDragonAdvantage',
+    'blueHeraldAdvantage',
+
+    'blueWardsPlaced',
+    'blueWardsDestroyed',
+    'blueFirstBlood',
+    'blueKills',
+    'blueDeaths',
+    'blueAssists',
+    # 'blueEliteMonsters',
+    # 'blueDragons', # Transform into -1, 0, 1 for blue dragon, no dragon, red dragon
+    # 'blueHeralds', # Transform into -1, 0, 1 for blue herald, no herald, red herald
+    'blueTowersDestroyed',
+    # 'blueTotalGold',
+    # 'blueAvgLevel',
+    # 'blueTotalExperience',
+    'blueTotalMinionsKilled',
+    'blueTotalJungleMinionsKilled',
+    # 'blueGoldDiff',
+    # 'blueExperienceDiff',
+    # 'blueCSPerMin',
+    # 'blueGoldPerMin',
+
+    'redWardsPlaced',
+    'redWardsDestroyed',
+    # 'redFirstBlood',
+    'redKills',
+    'redDeaths',
+    'redAssists',
+    # 'redEliteMonsters',
+    # 'redDragons',
+    # 'redHeralds',
+    'redTowersDestroyed',
+    # 'redTotalGold',
+    # 'redAvgLevel',
+    # 'redTotalExperience',
+    'redTotalMinionsKilled',
+    'redTotalJungleMinionsKilled',
+    # 'redGoldDiff',
+    # 'redExperienceDiff',
+    # 'redCSPerMin',
+    # 'redGoldPerMin'
+]]
+
 # get_game_duration(df['gameId'].iloc[0])
 # exit()
+# df = df.drop(columns=[
+#     'gameId',
+#
+#     'blueWardsPlaced',
+#     'blueWardsDestroyed',
+#     'blueFirstBlood',
+#     'blueKills',
+#     'blueDeaths',
+#     'blueAssists',
+#     'blueEliteMonsters',
+#     #'blueDragons', # Transform into -1, 0, 1 for blue dragon, no dragon, red dragon
+#     #'blueHeralds', # Transform into -1, 0, 1 for blue herald, no herald, red herald
+#     'blueTowersDestroyed',
+#     'blueTotalGold',
+#     # 'blueAvgLevel',
+#     'blueTotalExperience',
+#     'blueTotalMinionsKilled',
+#     'blueTotalJungleMinionsKilled',
+#     'blueGoldDiff',
+#     'blueExperienceDiff',
+#     'blueCSPerMin',
+#     # 'blueGoldPerMin',
+#
+#     'redWardsPlaced',
+#     'redWardsDestroyed',
+#     'redFirstBlood',
+#     'redKills',
+#     'redDeaths',
+#     'redAssists',
+#     'redEliteMonsters',
+#     #'redDragons',
+#     #'redHeralds',
+#     'redTowersDestroyed',
+#     'redTotalGold',
+#     # 'redAvgLevel',
+#     'redTotalExperience',
+#     'redTotalMinionsKilled',
+#     'redTotalJungleMinionsKilled',
+#     'redGoldDiff',
+#     'redExperienceDiff',
+#     'redCSPerMin',
+#     # 'redGoldPerMin'
+#
+#     'blueDragonAdvantage',
+#     'blueHeraldAdvantage'
+# ])
+# df = df.drop(columns=[
+#     'gameId',
+#
+#     # Same as dragons+heralds
+#     'blueEliteMonsters',
+#     'redEliteMonsters',
+#
+#     # Can get the same info from blue team
+#     'redFirstBlood',
+#     'redGoldDiff',
+#     'redExperienceDiff',
+#
+#     # Same as total experience
+#     'blueAvgLevel',
+#     'redAvgLevel',
+#
+#     # Same as total minions killed
+#     'blueCSPerMin',
+#     'redCSPerMin',
+#
+#     # Same as total gold
+#     # 'blueGoldPerMin',
+#     # 'redGoldPerMin',
+#
+#     # Experiments
+#     # 'blueGoldDiff',
+#     # 'blueTotalGold',
+#     # 'redTotalGold',
+#
+#     # 'blueExperienceDiff',
+#     # 'blueTotalExperience',
+#     # 'redTotalExperience',
+# ])
 
-df = df.drop(columns=[
-    'gameId',
 
-    # Same as dragons+heralds
-    'blueEliteMonsters',
-    'redEliteMonsters',
+# corr = df.corrwith(df["blueTotalGold"]).abs()
+# Var_Corr = df.corr()
+# # plot the heatmap and annotation on it
+# sns.heatmap(
+#     Var_Corr,
+#     xticklabels=Var_Corr.columns,
+#     yticklabels=Var_Corr.columns,
+#     center=0,
+#     cmap='vlag',
+#     annot=False
+# )
+# plt.show()
+#
+# exit()
 
-    # Can get the same info from blue team
-    'redFirstBlood',
-    'redGoldDiff',
-    'redExperienceDiff',
-
-    # Same as total experience
-    'blueAvgLevel',
-    'redAvgLevel',
-
-    # Same as total minions killed
-    'blueCSPerMin',
-    'redCSPerMin',
-
-    # Same as total gold
-    'blueGoldPerMin',
-    'redGoldPerMin',
-
-    # Experiments
-    'blueGoldDiff',
-    'blueTotalGold',
-    'redTotalGold',
-
-    'blueExperienceDiff',
-    'blueTotalExperience',
-    'redTotalExperience',
-])
-
-
-def mostrar_correlacio(df):
-    sns.PairGrid(
-        df,
-        vars=[
-            # 'blueWins',
-            # 'blueDragonAdvantage',
-            # 'blueHeraldAdvantage',
-            # 'blueWardsPlaced',
-            # 'blueWardsDestroyed',
-            # 'blueFirstBlood',
-            'blueKills',
-            'blueDeaths',
-            'blueAssists',
-            'blueTowersDestroyed',
-            'blueTotalGold',
-            'blueTotalExperience',
-            'blueTotalMinionsKilled',
-            # 'blueTotalJungleMinionsKilled',
-            'blueGoldDiff',
-            'blueExperienceDiff',
-        ],
-        hue='blueWins'
-    ).map_diag(sns.histplot).map_offdiag(sns.scatterplot).add_legend()
-    plt.show()
-
+# def mostrar_correlacio(df):
+#     sns.PairGrid(
+#         df,
+#         vars=[
+#             # 'blueWins',
+#             # 'blueDragonAdvantage',
+#             # 'blueHeraldAdvantage',
+#             # 'blueWardsPlaced',
+#             # 'blueWardsDestroyed',
+#             # 'blueFirstBlood',
+#             'blueKills',
+#             'blueDeaths',
+#             'blueAssists',
+#             'blueTowersDestroyed',
+#             'blueTotalGold',
+#             'blueTotalExperience',
+#             'blueTotalMinionsKilled',
+#             # 'blueTotalJungleMinionsKilled',
+#             'blueGoldDiff',
+#             'blueExperienceDiff',
+#         ],
+#         hue='blueWins'
+#     ).map_diag(sns.histplot).map_offdiag(sns.scatterplot).add_legend()
+#     plt.show()
+#
+#
+# mostrar_correlacio(df)
 
 # Eliminar outliers
 for col in df.columns.tolist():
@@ -135,12 +245,13 @@ for col in df.columns.tolist():
 # Normalitzar
 def z_score_all_but_target(df: pd.DataFrame) -> pd.DataFrame:
     cols = df.columns.tolist()
-    cols.remove("blueWins")
+    # cols.remove("blueWins")
     df[cols] = (df[cols] - df[cols].mean()) / df[cols].std()
     return df
 
 
 df = z_score_all_but_target(df)
+
 
 # print(df.isna().sum())
 # df = df.dropna()
@@ -173,7 +284,7 @@ parameter_grids = {
     ),
     'SVM': (
        SVC(probability=True), {
-           'C': [0.001, 0.01, 1, 5, 10],
+           'C': [0.0001, 0.001, 0.01, 1, 5, 10],
            'kernel': ['linear', 'rbf'],
        }
     ),
@@ -186,6 +297,7 @@ def split_X_y(df: pd.DataFrame):
 
 
 X, y = split_X_y(df)
+# model = SVC(C=0.001, kernel='linear')
 # model = LogisticRegression(max_iter=1000, C=20, penalty='l2')
 # model.fit(X, y)
 
@@ -208,7 +320,7 @@ for model_name, (model, param_grid) in parameter_grids.items():
     print(f"Best cross-validation accuracy: {grid_search.best_score_:.5f}")
     print()
 
-exit()
+# exit()
 
 model_coef = pd.Series(model.coef_[0], index=X.columns)
 model_coef = model_coef.sort_values(ascending=False, key=abs)
