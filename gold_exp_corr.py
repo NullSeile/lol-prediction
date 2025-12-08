@@ -82,11 +82,3 @@ mea_score = cross_val_score(
 print(f"R2 score: {r2_score.mean():.4f} ± {r2_score.std():.4f}")
 print(f"Mean Absolute Error: {-mea_score.mean():.4f} ± {mea_score.std():.4f}")
 
-sns.histplot(df[target_column], bins=50)
-plt.show()
-
-model_coef = pd.Series(model.coef_, index=X.columns)
-model_coef = model_coef.sort_values(ascending=False, key=abs)
-print("Model coefficients:")
-print(model_coef)
-
