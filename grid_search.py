@@ -59,23 +59,23 @@ parameter_grids = {
             'C': [0.001, 0.01, 1, 5, 10],
         }
     ),
-    # 'KNN': (
-    #     KNeighborsClassifier(), {
-    #         'n_neighbors': [10, 11, 15, 20],
-    #     }
-    # ),
-    # 'Random Forest': (
-    #     RandomForestClassifier(), {
-    #         'n_estimators': [50, 100, 200],
-    #         'max_depth': [None, 10, 20, 30],
-    #     }
-    # ),
-    # 'Gradient Boosting': (
-    #     GradientBoostingClassifier(), {
-    #         'n_estimators': [50, 100, 200],
-    #         'max_depth': [None, 10, 20, 30],
-    #     }
-    # ),
+    'KNN': (
+        KNeighborsClassifier(), {
+            'n_neighbors': [10, 11, 15, 20],
+        }
+    ),
+    'Random Forest': (
+        RandomForestClassifier(), {
+            'n_estimators': [50, 100, 200],
+            'max_depth': [None, 10, 20, 30],
+        }
+    ),
+    'Gradient Boosting': (
+        GradientBoostingClassifier(), {
+            'n_estimators': [50, 100, 200],
+            'max_depth': [None, 10, 20, 30],
+        }
+    ),
     'SVM': (
        SVC(probability=True), {
            'C': [0.001, 0.01, 1, 5, 10],

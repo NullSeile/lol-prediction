@@ -76,7 +76,6 @@ mea_score = cross_val_score(
     model,
     X,
     y,
-    # scoring='r2',
     scoring='neg_mean_absolute_error',
     cv=5
 )

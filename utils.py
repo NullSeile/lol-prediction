@@ -24,7 +24,7 @@ def get_base_dataset() -> pd.DataFrame:
         'blueWardsDestroyed',
         'blueFirstBlood',
         'blueKills',
-        'blueDeaths',
+        # 'blueDeaths',
         'blueAssists',
         # 'blueEliteMonsters',
         # 'blueDragons', # Transform into -1, 0, 1 for blue dragon, no dragon, red dragon
@@ -44,7 +44,7 @@ def get_base_dataset() -> pd.DataFrame:
         'redWardsDestroyed',
         # 'redFirstBlood',
         'redKills',
-        'redDeaths',
+        # 'redDeaths',
         'redAssists',
         # 'redEliteMonsters',
         # 'redDragons',
