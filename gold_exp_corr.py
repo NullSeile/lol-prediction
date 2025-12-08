@@ -7,7 +7,8 @@ from sklearn.model_selection import cross_val_score
 
 df = pd.read_csv('./high_diamond_ranked_10min.csv')
 
-target_column = 'blueTotalExperience'
+# target_column = 'blueTotalExperience'
+target_column = 'blueTotalGold'
 
 # Only one dragon/herald could have spawned in 10 minutes
 df['blueDragonAdvantage'] = df['blueDragons'] - df['redDragons']
@@ -62,7 +63,16 @@ def split_X_y(df: pd.DataFrame):
 X, y = split_X_y(df)
 model = LinearRegression()
 model.fit(X, y)
-score = cross_val_score(
+
+r2_score = cross_val_score(
+    model,
+    X,
+    y,
+    scoring='r2',
+    cv=5
+)
+
+mea_score = cross_val_score(
     model,
     X,
     y,
@@ -70,7 +80,8 @@ score = cross_val_score(
     scoring='neg_mean_absolute_error',
     cv=5
 )
-print(f"Cross-validation scores: {score}")
+print(f"R2 score: {r2_score.mean():.4f} ± {r2_score.std():.4f}")
+print(f"Mean Absolute Error: {-mea_score.mean():.4f} ± {mea_score.std():.4f}")
 
 sns.histplot(df[target_column], bins=50)
 plt.show()
