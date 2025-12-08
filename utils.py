@@ -4,25 +4,32 @@ def get_base_dataset() -> pd.DataFrame:
     df = pd.read_csv('./high_diamond_ranked_10min.csv')
 
     # Only one dragon/herald could have spawned in 10 minutes
-    df['blueDragonAdvantage'] = df['blueDragons'] - df['redDragons']
-    df['blueHeraldAdvantage'] = df['blueHeralds'] - df['redHeralds']
+    df['dragonDiff'] = df['blueDragons'] - df['redDragons']
+    df['heraldDiff'] = df['blueHeralds'] - df['redHeralds']
     df = df.drop(columns=[
         'blueDragons',
         'redDragons',
         'blueHeralds',
         'redHeralds',
     ])
+    df['firstBlood'] = df['blueFirstBlood'] - df['redFirstBlood']
+    df = df.drop(columns=[
+        'blueFirstBlood',
+        'redFirstBlood',
+    ])
 
     df: pd.DataFrame = df[[  # type: ignore
         # 'gameId',
         'blueWins',
 
-        'blueDragonAdvantage',
-        'blueHeraldAdvantage',
+        'dragonDiff',
+        'heraldDiff',
+
+        'firstBlood',
 
         'blueWardsPlaced',
         'blueWardsDestroyed',
-        'blueFirstBlood',
+        # 'blueFirstBlood',
         'blueKills',
         # 'blueDeaths',
         'blueAssists',
@@ -91,6 +98,7 @@ def z_score_all_but_target(df: pd.DataFrame) -> pd.DataFrame:
 def get_processed_dataset() -> pd.DataFrame:
     df = get_base_dataset()
     df = remove_outliers(df)
+    df.describe().transpose()[['mean', 'std', 'min', 'max']].to_csv('data_description.csv')
     df = z_score_all_but_target(df)
     return df
 
